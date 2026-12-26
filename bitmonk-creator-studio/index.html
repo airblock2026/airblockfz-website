@@ -1,19 +1,235 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BitMonk Creator Studio · Air Block</title>
-<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.7;color:#1a1a1a}h1{font-size:28px}a{color:#0b57d0}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BitMonk Creator Studio — connect your TikTok account, prepare a video, choose its privacy and publish it from one web workspace.">
+  <title>BitMonk Creator Studio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>BitMonk Creator Studio</h1>
-<p>BitMonk Creator Studio is a content management tool by <strong>Air Block L.L.C-FZ</strong> that helps a creator prepare their own short videos and publish them to their own TikTok account, with the caption, privacy level, and interaction settings the creator chooses.</p>
-<p>The creator signs in with TikTok Login Kit and explicitly authorizes the app. Videos are uploaded or posted only at the creator's direction, using TikTok's Content Posting API.</p>
-<ul>
-<li><a href="privacy.html">Privacy Policy</a></li>
-<li><a href="terms.html">Terms of Service</a></li>
-</ul>
-<p>Contact: <a href="mailto:info@airblockfz.com">info@airblockfz.com</a></p>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="BitMonk Creator Studio home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span><strong>BitMonk</strong><small>Creator Studio</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#studio">Studio</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <div id="headerAccount" class="header-account">
+      <button id="headerLoginBtn" class="btn btn-dark" type="button">Log in with TikTok</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A WEB WORKSPACE FOR CREATORS</p>
+        <h1>Prepare your video.<br><span>Publish to TikTok.</span></h1>
+        <p class="lede">Connect your TikTok account, preview your video, write the caption, choose who can watch it, and publish — all from this web application.</p>
+        <div class="hero-actions">
+          <button id="heroLoginBtn" class="btn btn-primary btn-large" type="button">
+            <span class="tiktok-glyph" aria-hidden="true">♪</span> Log in with TikTok
+          </button>
+          <a class="btn btn-ghost btn-large" href="#studio">Open the studio</a>
+        </div>
+        <ul class="trust-list">
+          <li>Official TikTok Login Kit</li>
+          <li>Direct Post with your consent</li>
+          <li>No password is collected here</li>
+        </ul>
+      </div>
+
+      <div class="hero-card" aria-label="Publishing workflow preview">
+        <div class="phone">
+          <div class="phone-top"><span></span><strong>New post</strong><span></span></div>
+          <div class="video-preview-art">
+            <span class="play">▶</span>
+            <small>9:16 video preview</small>
+          </div>
+          <div class="phone-lines"><i></i><i></i><i class="short"></i></div>
+          <div class="phone-row"><span>Who can watch</span><strong>Only me</strong></div>
+          <div class="phone-button">Post to TikTok</div>
+        </div>
+        <div class="floating-card card-one"><strong>1</strong><span>Connect account</span></div>
+        <div class="floating-card card-two"><strong>2</strong><span>Review &amp; publish</span></div>
+      </div>
+    </section>
+
+    <section id="studio" class="studio-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CREATOR STUDIO</p>
+          <h2>Publish a video</h2>
+        </div>
+        <div id="connectionStatus" class="status-pill is-offline" role="status">
+          <span class="dot"></span><span>Not connected</span>
+        </div>
+      </div>
+
+      <div id="notice" class="notice" hidden></div>
+
+      <div class="studio-grid">
+        <aside class="panel account-panel">
+          <h3>Your TikTok account</h3>
+          <div id="signedOutState">
+            <div class="avatar-placeholder" aria-hidden="true">♪</div>
+            <p>Log in with TikTok to load your creator profile and the privacy options available to your account.</p>
+            <button id="panelLoginBtn" class="btn btn-primary btn-block" type="button">Log in with TikTok</button>
+            <p class="fine-print">You will be redirected to TikTok to review and approve access. BitMonk never asks for your TikTok password.</p>
+          </div>
+
+          <div id="signedInState" hidden>
+            <div class="creator-card">
+              <img id="creatorAvatar" alt="TikTok creator avatar" hidden>
+              <div id="creatorAvatarFallback" class="avatar-placeholder small" aria-hidden="true">B</div>
+              <div>
+                <strong id="creatorName">Creator</strong>
+                <span id="creatorUsername">@creator</span>
+              </div>
+              <span class="connected-badge">Connected</span>
+            </div>
+            <dl class="account-meta">
+              <div><dt>Maximum video length</dt><dd id="maxDuration">—</dd></div>
+              <div><dt>Available privacy levels</dt><dd id="privacySummary">—</dd></div>
+            </dl>
+            <button id="refreshAccountBtn" class="btn btn-ghost btn-block" type="button">Refresh account info</button>
+            <button id="logoutBtn" class="btn btn-text btn-block" type="button">Disconnect this browser session</button>
+          </div>
+
+          <div class="permission-box">
+            <h4>Permissions used</h4>
+            <ul>
+              <li><strong>Profile</strong><span>Show your display name and avatar.</span></li>
+              <li><strong>Publish</strong><span>Post only when you press the publish button.</span></li>
+              <li><strong>Upload</strong><span>Send the video file you select.</span></li>
+            </ul>
+          </div>
+        </aside>
+
+        <form id="publishForm" class="panel publish-panel" novalidate>
+          <div class="panel-title-row">
+            <div>
+              <h3>Video details</h3>
+              <p>Nothing is uploaded until you review everything and press “Post to TikTok”.</p>
+            </div>
+            <span class="step-badge">Step 2 of 2</span>
+          </div>
+
+          <label id="dropZone" class="drop-zone" for="videoInput">
+            <input id="videoInput" name="video" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" hidden>
+            <span id="dropEmpty">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong>Select a video or drop it here</strong>
+              <small>MP4, MOV or WebM · vertical 9:16 recommended</small>
+            </span>
+            <video id="videoPreview" controls playsinline hidden></video>
+          </label>
+          <div id="fileMeta" class="file-meta" hidden>
+            <span id="fileName"></span>
+            <span id="fileSize"></span>
+            <button id="removeVideoBtn" type="button">Remove</button>
+          </div>
+
+          <label class="field">
+            <span>Caption <small id="captionCount">0 / 2200</small></span>
+            <textarea id="captionInput" name="title" rows="4" maxlength="2200" placeholder="Write a caption and add #hashtags"></textarea>
+          </label>
+
+          <div class="two-column">
+            <label class="field">
+              <span>Who can watch this video?</span>
+              <select id="privacySelect" name="privacy_level" required>
+                <option value="SELF_ONLY" selected>Only me</option>
+                <option value="MUTUAL_FOLLOW_FRIENDS">Friends</option>
+                <option value="FOLLOWER_OF_CREATOR">Followers</option>
+                <option value="PUBLIC_TO_EVERYONE">Everyone</option>
+              </select>
+              <small class="field-help">Options are refreshed from your TikTok creator settings after login.</small>
+            </label>
+
+            <label class="field">
+              <span>Cover timestamp (seconds)</span>
+              <input id="coverTimestampInput" name="video_cover_timestamp_ms" type="number" min="0" step="0.1" value="0">
+              <small class="field-help">Choose the moment used as the video cover.</small>
+            </label>
+          </div>
+
+          <fieldset class="toggle-group">
+            <legend>Interaction settings</legend>
+            <label><input id="allowComment" type="checkbox" checked> Allow comments</label>
+            <label><input id="allowDuet" type="checkbox" checked> Allow Duet</label>
+            <label><input id="allowStitch" type="checkbox" checked> Allow Stitch</label>
+          </fieldset>
+
+          <fieldset class="disclosure-box">
+            <legend>Commercial content disclosure</legend>
+            <label><input id="brandOrganicToggle" type="checkbox"> This video promotes my own brand, product or service</label>
+            <label><input id="brandContentToggle" type="checkbox"> This video promotes another brand or a paid partnership</label>
+            <p>Turn these on when they apply so TikTok can label the post correctly.</p>
+          </fieldset>
+
+          <label class="consent-row">
+            <input id="consentCheckbox" type="checkbox">
+            <span>I reviewed the preview, caption and privacy setting, and I agree to publish this video to my TikTok account.</span>
+          </label>
+
+          <div id="progressWrap" class="progress-wrap" hidden>
+            <div class="progress-label"><span id="progressText">Preparing upload…</span><strong id="progressPercent">0%</strong></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+          </div>
+
+          <button id="publishBtn" class="btn btn-primary btn-large btn-block" type="submit" disabled>Post to TikTok</button>
+          <p id="publishHint" class="fine-print center">Log in, select a video and confirm consent to enable publishing.</p>
+        </form>
+      </div>
+
+      <section id="resultPanel" class="panel result-panel" hidden aria-live="polite">
+        <div>
+          <p class="eyebrow">PUBLISHING STATUS</p>
+          <h3 id="resultTitle">Upload received</h3>
+          <p id="resultMessage">TikTok is processing your video. This can take a few minutes.</p>
+          <code id="publishIdText"></code>
+        </div>
+        <div class="result-actions">
+          <button id="checkStatusBtn" class="btn btn-ghost" type="button">Check status</button>
+          <button id="newPostBtn" class="btn btn-dark" type="button">Create another post</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="how-it-works" class="info-section">
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2>One clear flow, from login to published post</h2>
+      <div class="steps-grid">
+        <article><span>01</span><h3>Log in on TikTok</h3><p>Press “Log in with TikTok”. TikTok shows the requested permissions and you decide whether to approve them.</p></article>
+        <article><span>02</span><h3>Prepare the post</h3><p>Select a video, preview it here, edit the caption and choose the audience and interaction settings.</p></article>
+        <article><span>03</span><h3>Publish with consent</h3><p>Publishing starts only after you tick the consent box and press “Post to TikTok”. The status is shown on this page.</p></article>
+      </div>
+    </section>
+
+    <section id="privacy" class="privacy-section">
+      <div>
+        <p class="eyebrow">PRIVACY &amp; CONTROL</p>
+        <h2>Your account stays under your control</h2>
+      </div>
+      <ul>
+        <li>BitMonk does not collect or store your TikTok password.</li>
+        <li>Access tokens are handled by the server and are never shown in this page.</li>
+        <li>A video is sent only after your explicit publish action.</li>
+        <li>You can revoke access at any time in TikTok account settings.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <strong>BitMonk Creator Studio</strong>
+    <span>Air Block · Dubai</span>
+    <span><a href="https://airblockfz.com/privacy">Privacy Policy</a> · <a href="https://airblockfz.com/terms">Terms of Service</a></span>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
