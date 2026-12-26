@@ -13,7 +13,12 @@
 (function () {
   var params = new URLSearchParams(window.location.search);
   var error = params.get("error");
-  if (error) {
+  var code = params.get("code");
+  if (code) {
+    document.getElementById("status").innerHTML =
+      "Authorization complete. Copy this code into BitMonk Creator Studio on your computer:<br><br><code>" +
+      code.replace(/[<>&"]/g, "") + "</code>";
+  } else if (error) {
     document.getElementById("status").textContent =
       "Authorization was not completed (" + error + "). You can close this page and try again.";
   }
